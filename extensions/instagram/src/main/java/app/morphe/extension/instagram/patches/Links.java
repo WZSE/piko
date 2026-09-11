@@ -92,9 +92,8 @@ public class Links {
                 String host = uri.getHost();
                 String path = uri.getPath();
 
-                if (host.contains("graph.instagram.com")
-                        || host.contains("graph.facebook.com")
-                        || path.contains("/logging_client_events")) {
+                if (host != null && (host.contains("graph.instagram.com")
+                        || host.contains("graph.facebook.com"))) {
                     shouldBlockUri = DISABLE_ANALYTICS;
                 } else if (path.contains("/api/v2/media/seen/")) {
                     shouldBlockUri = Pref.viewStoriesAnonymously();
